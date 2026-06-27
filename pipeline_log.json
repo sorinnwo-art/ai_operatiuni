@@ -1,0 +1,206 @@
+[
+  {
+    "snapshot": {
+      "stock": [
+        {
+          "item": "Laptop",
+          "qty": 3,
+          "daily_usage": 1
+        },
+        {
+          "item": "Router",
+          "qty": 12,
+          "daily_usage": 2
+        }
+      ],
+      "deliveries": [
+        {
+          "order_id": "BG-102",
+          "delay": 45
+        },
+        {
+          "order_id": "BG-103",
+          "delay": 10
+        }
+      ],
+      "errors": [
+        {
+          "code": "E502",
+          "msg": "Timeout server"
+        },
+        {
+          "code": "E301",
+          "msg": "API slow"
+        }
+      ]
+    },
+    "issues": [
+      {
+        "type": "low_stock",
+        "item": "Laptop",
+        "qty": 3,
+        "severity": 3
+      },
+      {
+        "type": "delivery_delay",
+        "order_id": "BG-102",
+        "delay": 45,
+        "severity": 4
+      },
+      {
+        "type": "system_error",
+        "code": "E502",
+        "msg": "Timeout server",
+        "severity": 5
+      },
+      {
+        "type": "system_error",
+        "code": "E301",
+        "msg": "API slow",
+        "severity": 5
+      }
+    ],
+    "actions": [
+      "Alert\u0103 tehnic\u0103: E502 - Timeout server",
+      "Alert\u0103 tehnic\u0103: E301 - API slow",
+      "Notific\u0103 clientul: \u00eent\u00e2rziere la comanda BG-102",
+      "Comand\u0103 urgent stoc pentru Laptop (qty=3)"
+    ]
+  },
+  {
+    "snapshot": {
+      "stock": [
+        {
+          "item": "Laptop",
+          "qty": 3,
+          "daily_usage": 1
+        },
+        {
+          "item": "Router",
+          "qty": 12,
+          "daily_usage": 2
+        }
+      ],
+      "deliveries": [
+        {
+          "order_id": "BG-102",
+          "delay": 45
+        },
+        {
+          "order_id": "BG-103",
+          "delay": 10
+        }
+      ],
+      "errors": [
+        {
+          "code": "E502",
+          "msg": "Timeout server"
+        },
+        {
+          "code": "E301",
+          "msg": "API slow"
+        }
+      ]
+    },
+    "issues": [
+      {
+        "type": "low_stock",
+        "item": "Laptop",
+        "qty": 3,
+        "severity": 3
+      },
+      {
+        "type": "delivery_delay",
+        "order_id": "BG-102",
+        "delay": 45,
+        "severity": 4
+      },
+      {
+        "type": "system_error",
+        "code": "E502",
+        "msg": "Timeout server",
+        "severity": 5
+      },
+      {
+        "type": "system_error",
+        "code": "E301",
+        "msg": "API slow",
+        "severity": 5
+      }
+    ],
+    "actions": [
+      "Alert\u0103 tehnic\u0103: E502 - Timeout server",
+      "Alert\u0103 tehnic\u0103: E301 - API slow",
+      "Notific\u0103 clientul: \u00eent\u00e2rziere la comanda BG-102",
+      "Comand\u0103 urgent stoc pentru Laptop (qty=3)"
+    ]
+  },
+  {
+    "snapshot": {
+      "stock": [
+        {
+          "item": "Laptop",
+          "qty": 3,
+          "daily_usage": 1
+        },
+        {
+          "item": "Router",
+          "qty": 12,
+          "daily_usage": 2
+        }
+      ],
+      "deliveries": [
+        {
+          "order_id": "BG-102",
+          "delay": 45
+        },
+        {
+          "order_id": "BG-103",
+          "delay": 10
+        }
+      ],
+      "errors": [
+        {
+          "code": "E502",
+          "msg": "Timeout server"
+        },
+        {
+          "code": "E301",
+          "msg": "API slow"
+        }
+      ]
+    },
+    "issues": [
+      {
+        "type": "low_stock",
+        "item": "Laptop",
+        "qty": 3,
+        "severity": 3
+      },
+      {
+        "type": "delivery_delay",
+        "order_id": "BG-102",
+        "delay": 45,
+        "severity": 4
+      },
+      {
+        "type": "system_error",
+        "code": "E502",
+        "msg": "Timeout server",
+        "severity": 5
+      },
+      {
+        "type": "system_error",
+        "code": "E301",
+        "msg": "API slow",
+        "severity": 5
+      }
+    ],
+    "actions": [
+      "Alert\u0103 tehnic\u0103: E502 - Timeout server",
+      "Alert\u0103 tehnic\u0103: E301 - API slow",
+      "Notific\u0103 clientul: \u00eent\u00e2rziere la comanda BG-102",
+      "Comand\u0103 urgent stoc pentru Laptop (qty=3)"
+    ]
+  }
+]

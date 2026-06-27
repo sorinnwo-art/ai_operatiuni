@@ -1,0 +1,14 @@
+body {
+    background: #0D1117;
+    color: #58A6FF;
+    font-family: Arial;
+    padding: 20px;
+}
+h1, h2 {
+    color: #58A6FF;
+}
+pre {
+    background: #161B22;
+    padding: 20px;
+    border-radius: 10px;
+}

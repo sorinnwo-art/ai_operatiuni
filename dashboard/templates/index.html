@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Guardian AI - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Business Guardian AI</h1>
+
+    <h2>Status Module</h2>
+    <div id="statusBox"></div>
+
+    <script>
+    fetch("/status")
+        .then(r => r.json())
+        .then(status => {
+            let html = "<ul>";
+            for (const key in status) {
+                html += `<li>${key}: ${status[key]}</li>`;
+            }
+            html += "</ul>";
+            document.getElementById("statusBox").innerHTML = html;
+        });
+    </script>
+
+    <h2>Ultimul pipeline</h2>
+    <pre>{{ data | tojson(indent=2) }}</pre>
+
+    <h2>Grafic Erori</h2>
+    <canvas id="errorsChart"></canvas>
+
+    <script>
+        const pipelineData = {{ data | tojson }};
+        const errors = pipelineData.map(p => p.snapshot.errors.length);
+
+        new Chart(document.getElementById('errorsChart'), {
+            type: 'line',
+            data: {
+                labels: errors.map((_, i) => "Run " + (i+1)),
+                datasets: [{
+                    label: "Număr Erori",
+                    data: errors,
+                    borderColor: "#58A6FF",
+                    backgroundColor: "rgba(88,166,255,0.3)"
+                }]
+            }
+        });
+    </script>
+
+    <h2>Istoric Pipeline</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Stoc</th>
+            <th>Livrări</th>
+            <th>Erori</th>
+            <th>Acțiuni</th>
+        </tr>
+
+        {% for entry in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ entry.snapshot.stock }}</td>
+            <td>{{ entry.snapshot.deliveries }}</td>
+            <td>{{ entry.snapshot.errors }}</td>
+            <td>{{ entry.actions }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

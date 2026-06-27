@@ -1,0 +1,48 @@
+name: Auto Deploy Guardian AI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install flask flask-login yagmail fpdf requests bcrypt flask-limiter flask-wtf
+
+      - name: Run pipeline
+        run: |
+          source venv/bin/activate
+          python system/pipeline/pipeline.py
+
+      - name: Generate PDF report
+        run: |
+          source venv/bin/activate
+          python system/pipeline/pdf_report.py
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: guardian-report
+          path: system/pipeline/output/report.pdf
+
+      - name: Telegram Notification
+        run: |
+          curl -X POST \
+          -H "Content-Type: application/json" \
+          -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"Guardian AI: Pipeline completed successfully.\"}" \
+          https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage

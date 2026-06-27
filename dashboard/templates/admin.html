@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Admin Panel</h1>
+
+    <a href="/">Dashboard</a>
+    <a href="/logout">Logout</a>
+
+    <h2>Audit Log</h2>
+
+    <table>
+        <tr>
+            <th>Module</th>
+            <th>Error</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for entry in audit %}
+        <tr>
+            <td>{{ entry.module }}</td>
+            <td>{{ entry.error }}</td>
+            <td>{{ entry.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
